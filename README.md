@@ -1,5 +1,7 @@
 # Criador de Histórias PF2e
 
+[![CI](https://github.com/LucasTerrau/TrabMobile/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasTerrau/TrabMobile/actions/workflows/ci.yml)
+
 Aplicativo mobile que ajuda jogadores de **Pathfinder 2e** a criar a história e a personalidade dos seus personagens. Ele não monta a ficha mecânica. O foco é quem o personagem é: região de origem, origem social, virtude, falha, objetivos, medos, vínculos e o motivo para sair em aventura. No fim, o app gera um resumo e um guia de interpretação.
 
 Projeto da disciplina de desenvolvimento mobile do curso de Ciência da Computação (IFSULDEMINAS - Campus Passos).
@@ -49,6 +51,16 @@ src/
   data/              regiões, origens e textos da enciclopédia
   services/          configuração do Firebase
 ```
+
+
+## Integração contínua
+
+O GitHub Actions roda o [`.github/workflows/ci.yml`](.github/workflows/ci.yml) a cada push na `master` e em cada pull request:
+
+1. instala as dependências com `npm ci`;
+2. roda o lint do Expo (`npm run lint`);
+3. confere os tipos com o TypeScript (`npm run typecheck`);
+4. monta o bundle JavaScript do Android com `npx expo export --platform android`, que falha se algum import ou arquivo estiver quebrado.
 
 ---
 
